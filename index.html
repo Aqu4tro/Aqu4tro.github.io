@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonathas Levi — Full Stack &amp; Edge AI Software Engineer</title>
+    <meta name="description" content="Portfólio editorial de Jonathas Levi Pascoal Palmeira — Engenheiro de Software Full Stack, Dados, Cloud (AWS) e Sistemas Embarcados com Edge AI.">
+
+    <!-- Tipografia Editorial -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navyDeep: '#0A1120',
+                        navySurface: '#111C33',
+                        navyElevated: '#162442',
+                        iceWhite: '#F8FAFC',
+                        cobalt: '#2563EB',
+                        cobaltHover: '#3B82F6',
+                        skyAccent: '#93C5FD',
+                        skyCard: '#DBEAFE',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==========================================================================
+           SISTEMA EDITORIAL EM TONS DE AZUL (LANDING PAGE BILÍNGUE CONTÍNUA)
+           ========================================================================== */
+        :root {
+            --bg-navy: #0A1120;
+            --surface-navy: #111C33;
+            --elevated-navy: #162442;
+            --text-ice: #F8FAFC;
+            --accent-cobalt: #2563EB;
+            --accent-sky: #93C5FD;
+            --card-sky: #DBEAFE;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        html, body {
+            background-color: var(--bg-navy);
+            color: var(--text-ice);
+            font-family: 'Inter', "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-weight: 400;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background-color: var(--accent-cobalt);
+            color: var(--text-ice);
+        }
+
+        /* Saudação Monumental Editorial */
+        .hero-greeting {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-size: clamp(4.5rem, 10.5vw, 132px);
+            line-height: 0.94em;
+            font-weight: 400;
+            letter-spacing: -0.05em;
+            color: var(--text-ice);
+        }
+
+        /* Títulos de Seção */
+        .section-title {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 76px);
+            line-height: 1em;
+            font-weight: 400;
+            letter-spacing: -0.04em;
+            color: var(--text-ice);
+        }
+
+        /* Cartão Principal Assimétrico Azul-Celeste/Gelo (#DBEAFE -> #93C5FD) */
+        .editorial-sky-card {
+            background: linear-gradient(155deg, #DBEAFE 0%, #BFDBFE 55%, #93C5FD 100%);
+            color: var(--bg-navy);
+            border-top-right-radius: 132px;
+            border-bottom-right-radius: 16px;
+            border-top-left-radius: 0px;
+            border-bottom-left-radius: 0px;
+            border: none;
+            position: relative;
+        }
+
+        @media (max-width: 1024px) {
+            .editorial-sky-card {
+                border-top-right-radius: 96px;
+                border-bottom-right-radius: 16px;
+                border-bottom-left-radius: 16px;
+            }
+        }
+
+        /* Botões Pílula */
+        .btn-editorial-primary {
+            background-color: var(--accent-cobalt);
+            color: var(--text-ice);
+            min-width: 124px;
+            height: 42px;
+            padding: 0 24px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 400;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid var(--accent-cobalt);
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+            cursor: pointer;
+        }
+
+        .btn-editorial-primary:hover {
+            background-color: #3B82F6;
+            border-color: #3B82F6;
+        }
+
+        .btn-editorial-secondary {
+            background-color: var(--text-ice);
+            color: var(--bg-navy);
+            min-width: 124px;
+            height: 42px;
+            padding: 0 24px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 400;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid var(--accent-sky);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-editorial-secondary:hover {
+            background-color: var(--accent-sky);
+            color: var(--bg-navy);
+            border-color: var(--accent-sky);
+        }
+
+        .btn-editorial-ghost {
+            background-color: transparent;
+            color: var(--accent-sky);
+            height: 38px;
+            padding: 0 18px;
+            border-radius: 40px;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1px solid rgba(147, 197, 253, 0.35);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-editorial-ghost:hover {
+            background-color: rgba(37, 99, 235, 0.2);
+            border-color: var(--accent-sky);
+            color: var(--text-ice);
+        }
+
+        /* Indicador de navegação ativa via ScrollSpy */
+        .nav-link {
+            position: relative;
+            font-size: 14px;
+            line-height: 1.3em;
+            font-weight: 400;
+            color: rgba(248, 250, 252, 0.8);
+            padding: 6px 0;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-sky);
+        }
+
+        .nav-link.active {
+            color: var(--accent-sky);
+        }
+
+        .nav-link.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1.5px;
+            background-color: var(--accent-cobalt);
+        }
+
+        /* Seletor de Idioma PT | EN */
+        .lang-pill-active {
+            background-color: var(--accent-cobalt);
+            color: var(--text-ice);
+        }
+
+        .lang-pill-inactive {
+            background-color: transparent;
+            color: rgba(248, 250, 252, 0.65);
+        }
+
+        .lang-pill-inactive:hover {
+            color: var(--text-ice);
+        }
+
+        /* Estilos exclusivos para impressão / PDF do Currículo */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #0A1120 !important;
+            }
+            header, footer, #sobre, #projetos, #contato, .no-print {
+                display: none !important;
+            }
+            #curriculo {
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                background: #FFFFFF !important;
+            }
+            .print-dark-text {
+                color: #0A1120 !important;
+            }
+            .print-muted-text {
+                color: #334155 !important;
+            }
+            .print-card {
+                border: 1px solid #CBD5E1 !important;
+                background: #F8FAFC !important;
+                color: #0A1120 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-navyDeep text-iceWhite">
+
+    <!-- Toast de Feedback (sem alert()) -->
+    <div id="editorial-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-iceWhite text-navyDeep border border-cobalt px-5 py-3 rounded-full flex items-center gap-3 shadow-xl">
+            <span class="w-2.5 h-2.5 rounded-full bg-cobalt shrink-0"></span>
+            <span id="toast-text" class="text-sm font-normal">Copiado para a área de transferência.</span>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         CABEÇALHO FIXO (73px de altura, #0A1120)
+         ====================================================================== -->
+    <header class="w-full bg-navyDeep/95 backdrop-blur-md border-b border-skyAccent/15 sticky top-0 z-40">
+        <div class="max-w-[1265px] mx-auto px-6 lg:px-10 h-[73px] flex items-center justify-between gap-4">
+            
+            <!-- Esquerda: Monograma JL. + Identificação Profissional -->
+            <div class="flex items-center gap-4 sm:gap-5">
+                <a href="#sobre" class="font-display text-2xl tracking-[-0.04em] text-iceWhite hover:text-skyAccent transition-colors font-normal" aria-label="Início — Jonathas Levi">
+                    JL<span class="text-cobalt">.</span>
+                </a>
+                <span class="hidden sm:inline-block text-[13px] lg:text-[14px] leading-[1.3em] text-skyAccent/85 font-normal">
+                    [ Full Stack &amp; Edge AI Engineer ]
+                </span>
+            </div>
+
+            <!-- Centro/Direita: Menu Horizontal + Toggle PT | EN -->
+            <div class="flex items-center gap-5 lg:gap-8">
+                <nav class="hidden md:flex items-center gap-7" aria-label="Navegação Principal">
+                    <a href="#sobre" data-scroll-link="sobre" data-i18n="nav.about" class="nav-link active">Sobre</a>
+                    <a href="#curriculo" data-scroll-link="curriculo" data-i18n="nav.resume" class="nav-link">Currículo</a>
+                    <a href="#projetos" data-scroll-link="projetos" data-i18n="nav.projects" class="nav-link">Projetos</a>
+                    <a href="#contato" data-scroll-link="contato" data-i18n="nav.contact" class="nav-link">Contato</a>
+                </nav>
+
+                <!-- Seletor Bilíngue Interativo PT | EN -->
+                <div class="inline-flex items-center rounded-full border border-skyAccent/25 bg-navySurface p-0.5" role="group" aria-label="Seletor de idioma">
+                    <button id="btn-lang-pt" onclick="setLanguage('pt')" class="lang-pill-active px-3 py-1 rounded-full text-xs tracking-wide transition-colors cursor-pointer" aria-pressed="true">
+                        PT
+                    </button>
+                    <button id="btn-lang-en" onclick="setLanguage('en')" class="lang-pill-inactive px-3 py-1 rounded-full text-xs tracking-wide transition-colors cursor-pointer" aria-pressed="false">
+                        EN
+                    </button>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu" class="md:hidden p-2 text-iceWhite hover:text-skyAccent transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Drawer Mobile -->
+        <div id="mobile-nav" class="hidden md:hidden bg-navySurface border-b border-skyAccent/15 px-6 py-5 space-y-3">
+            <p class="text-xs text-skyAccent/75 pb-2 border-b border-skyAccent/10">[ Full Stack &amp; Edge AI Engineer ]</p>
+            <a href="#sobre" onclick="toggleMobileMenu()" data-i18n="nav.about" class="block py-2 text-base text-iceWhite hover:text-skyAccent">Sobre</a>
+            <a href="#curriculo" onclick="toggleMobileMenu()" data-i18n="nav.resume" class="block py-2 text-base text-iceWhite hover:text-skyAccent">Currículo</a>
+            <a href="#projetos" onclick="toggleMobileMenu()" data-i18n="nav.projects" class="block py-2 text-base text-iceWhite hover:text-skyAccent">Projetos</a>
+            <a href="#contato" onclick="toggleMobileMenu()" data-i18n="nav.contact" class="block py-2 text-base text-iceWhite hover:text-skyAccent">Contato</a>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         LANDING PAGE CONTÍNUA
+         ====================================================================== -->
+    <main class="flex-1 w-full">
+
+        <!-- ==================================================================
+             SEÇÃO 1: SOBRE (HERO ASSIMÉTRICO + NARRATIVA COMPLETA BILÍNGUE)
+             ================================================================== -->
+        <section id="sobre" class="scroll-section border-b border-skyAccent/10">
+            <div class="max-w-[1265px] mx-auto pt-8 pb-20 lg:py-16 px-6 lg:px-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-start gap-12 lg:gap-10">
+                    
+                    <!-- COLUNA ESQUERDA: Cartão Principal Azul-Gelo/Celeste (#DBEAFE -> #93C5FD) -->
+                    <div class="lg:col-span-6 lg:sticky lg:top-28">
+                        <div class="editorial-sky-card w-full max-w-[602px] min-h-[480px] lg:h-[540px] p-8 sm:p-12 flex flex-col justify-between">
+                            
+                            <!-- Topo do Cartão Azul: Identificação & Selo AWS -->
+                            <div class="flex flex-wrap items-start justify-between gap-3 pr-8">
+                                <div class="space-y-1">
+                                    <span data-i18n="hero.edition" class="text-xs uppercase tracking-[0.14em] text-navyDeep/70 block">Edição 2026 — Portfólio</span>
+                                    <p data-i18n="hero.location" class="text-sm text-navyDeep font-normal">Juazeiro do Norte, CE — Brasil</p>
+                                </div>
+                                <span class="text-xs px-3 py-1 rounded-full bg-navyDeep text-iceWhite font-normal">
+                                    AWS Certified Cloud Practitioner (CLF-C02)
+                                </span>
+                            </div>
+
+                            <!-- Cartão Interno Transparente com Diagrama SVG Full Stack + Edge AI & Links -->
+                            <div class="w-full max-w-[400px] border-t border-l border-navyDeep/35 pt-6 pl-6 mt-8 space-y-6">
+                                <!-- Diagrama Geométrico SVG: EDGE AI (C / RTOS / MQTT) -> SPRING / PYTHON API -> DOCKER / AWS -->
+                                <svg viewBox="0 0 320 124" class="w-full h-auto text-navyDeep" fill="none" stroke="currentColor" stroke-width="1.2" role="img" aria-label="Diagrama técnico de arquitetura Full Stack, Dados, Cloud e Edge AI">
+                                    <line x1="0" y1="20" x2="320" y2="20" stroke-opacity="0.22" stroke-dasharray="3 3" />
+                                    <line x1="0" y1="62" x2="320" y2="62" stroke-opacity="0.22" />
+                                    <line x1="0" y1="104" x2="320" y2="104" stroke-opacity="0.22" stroke-dasharray="3 3" />
+                                    
+                                    <!-- Nó 1: Edge AI / Raspberry Pi 5 -->
+                                    <rect x="4" y="38" width="76" height="48" rx="10" fill="#EFF6FF" stroke="#0A1120" />
+                                    <text x="42" y="59" text-anchor="middle" font-size="9" fill="#0A1120" stroke="none" font-family="Inter, sans-serif">EDGE AI</text>
+                                    <text x="42" y="72" text-anchor="middle" font-size="7.5" fill="#2563EB" stroke="none" font-family="Inter, sans-serif">C · RTOS · MQTT</text>
+
+                                    <line x1="80" y1="62" x2="114" y2="62" stroke="#0A1120" />
+                                    <circle cx="97" cy="62" r="2.5" fill="#2563EB" stroke="none" />
+
+                                    <!-- Nó 2: Full Stack & Data Core -->
+                                    <rect x="114" y="34" width="94" height="56" rx="8" fill="#0A1120" stroke="#0A1120" />
+                                    <text x="161" y="57" text-anchor="middle" font-size="9" fill="#F8FAFC" stroke="none" font-family="Inter, sans-serif">SPRING · REACT</text>
+                                    <text x="161" y="71" text-anchor="middle" font-size="8" fill="#93C5FD" stroke="none" font-family="Inter, sans-serif">PYTHON · SQL</text>
+
+                                    <line x1="208" y1="62" x2="242" y2="62" stroke="#0A1120" />
+                                    <polygon points="238,58 244,62 238,66" fill="#0A1120" stroke="none" />
+
+                                    <!-- Nó 3: Cloud & Docker -->
+                                    <circle cx="276" cy="62" r="28" fill="#2563EB" stroke="#0A1120" />
+                                    <text x="276" y="59" text-anchor="middle" font-size="9" fill="#F8FAFC" stroke="none" font-family="Inter, sans-serif">AWS</text>
+                                    <text x="276" y="71" text-anchor="middle" font-size="7.5" fill="#DBEAFE" stroke="none" font-family="Inter, sans-serif">DOCKER</text>
+                                </svg>
+
+                                <div class="flex items-end justify-between gap-4 pt-1">
+                                    <div>
+                                        <p class="font-display text-2xl tracking-[-0.04em] text-navyDeep font-normal">JL // FULL CYCLE</p>
+                                        <p data-i18n="hero.cardTagline" class="text-xs text-navyDeep/75 mt-0.5">Back-end · Dados · QA · Cloud · Edge AI</p>
+                                    </div>
+
+                                    <!-- Ícones Sociais: LinkedIn, GitHub & E-mail -->
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <a href="https://www.linkedin.com/in/jonathas-levi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Jonathas Levi" title="LinkedIn" class="w-10 h-10 rounded-full border border-navyDeep flex items-center justify-center text-navyDeep hover:bg-navyDeep hover:text-iceWhite transition-colors">
+                                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                            </svg>
+                                        </a>
+                                        <a href="https://github.com/Aqu4tro" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Jonathas Levi" title="GitHub (@Aqu4tro)" class="w-10 h-10 rounded-full border border-navyDeep flex items-center justify-center text-navyDeep hover:bg-navyDeep hover:text-iceWhite transition-colors">
+                                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                                            </svg>
+                                        </a>
+                                        <a href="mailto:jonathaspasco77@gmail.com" aria-label="Enviar e-mail para Jonathas Levi" title="jonathaspasco77@gmail.com" class="w-10 h-10 rounded-full border border-navyDeep flex items-center justify-center text-navyDeep hover:bg-navyDeep hover:text-iceWhite transition-colors">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COLUNA DIREITA: Saudação Monumental + Trajetória Completa -->
+                    <div class="lg:col-span-6 lg:pl-6 xl:pl-10">
+                        <div class="max-w-[540px] space-y-6">
+                            
+                            <!-- Saudação Monumental -->
+                            <h1 data-i18n="hero.greeting" class="hero-greeting select-none">Olá.</h1>
+
+                            <!-- Nome e Cargo -->
+                            <div class="space-y-1.5 pt-1">
+                                <h2 class="text-[24px] sm:text-[26px] leading-[1.2em] font-normal text-iceWhite">
+                                    Jonathas Levi Pascoal Palmeira
+                                </h2>
+                                <p class="text-[15px] leading-[1.4em] text-skyAccent font-normal">
+                                    Full Stack Software Engineer • Embedded Systems &amp; Edge AI
+                                </p>
+                            </div>
+
+                            <!-- Resumo Principal da Trajetória -->
+                            <p data-i18n="hero.lead" class="text-[15px] leading-[1.68em] text-iceWhite/90 font-normal">
+                                Minha trajetória na área de tecnologia é marcada pela atuação prática em todo o ciclo de vida do desenvolvimento de software — desde a concepção arquitetural e engenharia de dados até a qualidade, conteinerização e sistemas embarcados com Inteligência Artificial.
+                            </p>
+
+                            <!-- Bloco Expansível com a Narrativa Completa (PT-BR / EN) -->
+                            <div id="full-bio-wrapper" class="hidden space-y-4 pt-2 border-l-2 border-cobalt/70 pl-4 text-[14px] leading-[1.68em] text-iceWhite/80">
+                                <p data-i18n="bio.p1">
+                                    Atualmente, atuo como Residente Tecnológico em Sistemas Embarcados e Inteligência Artificial na Borda (Edge AI) pelo Programa Nacional de Aprendizado Acelerado em Tecnologia (PNAAT), iniciativa coordenada pelo Ministério da Ciência, Tecnologia e Inovações (MCTI) e executada pelo Flextronics Instituto de Tecnologia (FIT) com apoio da Softex. Após passar pelas etapas de capacitação teórica e prática intensiva em laboratório — envolvendo eletrônica, linguagem C, RTOS, protocolos IoT (MQTT), visão computacional, MLOps, CI/CD e otimização de modelos para hardware como Raspberry Pi 5 —, encontro-me na fase de Residência Colaborativa (imersão empresarial), dedicando 20 horas semanais ao desenvolvimento de projetos reais em empresa parceira sob mentoria técnica especializada.
+                                </p>
+                                <p data-i18n="bio.p2">
+                                    Paralelamente à minha graduação em Ciência da Computação na Universidade Federal do Cariri (UFCA), fui selecionado como bolsista desenvolvedor por uma Pró-Reitoria da instituição para resolver um gargalo operacional interno no tratamento e fluxo de informações. Nesse projeto, atuei de forma autônoma e ponta a ponta na construção e implantação da solução completa: desenvolvi scripts automatizados para consumo e extração de dados de APIs governamentais, estruturei uma base de armazenamento centralizada para consolidar essas informações e criei dashboards analíticos para apoiar a tomada de decisão da gestão, empacotando toda a aplicação com Docker em um servidor Linux Ubuntu Server.
+                                </p>
+                                <p data-i18n="bio.p3">
+                                    Anteriormente, no segundo semestre de 2025 (julho a dezembro), atuei como Estagiário de Engenharia de Qualidade (QA) na Compass UOL, planejando e executando testes funcionais e de integração em aplicações empresariais de grande porte. Minha primeira experiência imersiva ocorreu entre março e agosto de 2024 como Residente de Desenvolvimento de Software no programa BRISA / UFCA, desenvolvendo aplicações web full stack com React, Next.js, APIs RESTful e PostgreSQL em equipes ágeis.
+                                </p>
+                                <p data-i18n="bio.p4">
+                                    Complementando essa vivência prática, possuo a certificação AWS Certified Cloud Practitioner (CLF-C02) e domínio técnico em Java (Spring Boot), Python (Django), TypeScript, JavaScript, C, PostgreSQL, MySQL, AWS, Docker, Linux e Git.
+                                </p>
+                            </div>
+
+                            <!-- Botão para alternar narrativa completa / resumida -->
+                            <div>
+                                <button id="toggle-bio-btn" onclick="toggleFullBio()" class="btn-editorial-ghost">
+                                    <span id="toggle-bio-label">Ler trajetória completa</span>
+                                    <span id="toggle-bio-arrow">↓</span>
+                                </button>
+                            </div>
+
+                            <!-- Botões Pílula Lado a Lado (#curriculo e #projetos) -->
+                            <div class="flex flex-wrap items-center gap-[12px] pt-2">
+                                <a href="#curriculo" data-i18n="hero.ctaResume" class="btn-editorial-primary">
+                                    Currículo
+                                </a>
+                                <a href="#projetos" data-i18n="hero.ctaProjects" class="btn-editorial-secondary">
+                                    Projetos
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             SEÇÃO 2: CURRÍCULO (TRAJETÓRIA COMPLETA, FORMAÇÃO, AWS & STACK)
+             ================================================================== -->
+        <section id="curriculo" class="scroll-section border-b border-skyAccent/10 bg-navySurface/40">
+            <div class="max-w-[1140px] mx-auto px-6 lg:px-10 py-20 lg:py-24 space-y-16">
+                
+                <!-- Cabeçalho do Currículo -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-skyAccent/15 pb-10">
+                    <div class="space-y-3">
+                        <span data-i18n="resume.kicker" class="text-xs uppercase tracking-[0.14em] text-skyAccent block">01 // Trajetória &amp; Credenciais</span>
+                        <h2 data-i18n="resume.title" class="section-title print-dark-text">Currículo.</h2>
+                        <p data-i18n="resume.subtitle" class="text-base text-iceWhite/75 print-muted-text max-w-2xl">
+                            Jonathas Levi Pascoal Palmeira — Full Stack Software Engineer &amp; Edge AI Resident · Juazeiro do Norte, Ceará, Brasil.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 no-print">
+                        <button onclick="window.print()" data-i18n="resume.btnPrint" class="btn-editorial-primary">
+                            Imprimir / Salvar PDF
+                        </button>
+                        <button onclick="copyFullResumeText()" data-i18n="resume.btnCopyBio" class="btn-editorial-secondary">
+                            Copiar Resumo Completo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grade Principal: Experiência Detalhada (7 cols) + Credenciais & Formação (5 cols) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Coluna Esquerda (7 cols): Todas as 4 Experiências Profissionais -->
+                    <div class="lg:col-span-7 space-y-10">
+                        <h3 data-i18n="resume.expHeading" class="text-[24px] leading-[1.2em] font-normal text-iceWhite print-dark-text border-b border-skyAccent/15 pb-3">
+                            Experiência Profissional
+                        </h3>
+
+                        <!-- 1. PNAAT / MCTI / FIT / Softex (Atual) -->
+                        <article class="space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                                <h4 data-i18n="exp1.role" class="text-xl font-normal text-iceWhite print-dark-text">
+                                    Residente Tecnológico em Sistemas Embarcados &amp; Edge AI
+                                </h4>
+                                <span data-i18n="exp1.period" class="text-sm text-skyAccent shrink-0">Atual · 20h/sem (Residência Colaborativa)</span>
+                            </div>
+                            <p data-i18n="exp1.org" class="text-sm text-cobaltHover print-dark-text">
+                                PNAAT — Ministério da Ciência, Tecnologia e Inovações (MCTI) · Flextronics Instituto de Tecnologia (FIT) · Softex
+                            </p>
+                            <p data-i18n="exp1.summary" class="text-sm text-iceWhite/80 print-muted-text leading-relaxed">
+                                Após capacitação teórica e prática intensiva em laboratório, atuo na etapa de Residência Colaborativa (imersão empresarial), desenvolvendo soluções reais de IoT e Inteligência Artificial na Borda em empresa parceira sob mentoria técnica especializada.
+                            </p>
+                            <ul class="space-y-2 text-sm text-iceWhite/80 print-muted-text leading-relaxed pt-1 list-disc list-inside marker:text-cobalt">
+                                <li data-i18n="exp1.b1">Desenvolvimento embarcado em linguagem C, sistemas operacionais de tempo real (RTOS) e protocolos IoT (MQTT).</li>
+                                <li data-i18n="exp1.b2">Pipelines de visão computacional, MLOps, CI/CD e otimização de modelos de IA para hardware embarcado como Raspberry Pi 5.</li>
+                                <li data-i18n="exp1.b3">Imersão empresarial dedicada à entrega de projetos aplicados de IoT e Edge AI em ambiente produtivo.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 2. Pró-Reitoria UFCA (Bolsista Desenvolvedor Full Stack & Dados) -->
+                        <article class="space-y-3 pt-6 border-t border-skyAccent/10">
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                                <h4 data-i18n="exp2.role" class="text-xl font-normal text-iceWhite print-dark-text">
+                                    Desenvolvedor Full Stack &amp; Dados (Bolsista Institucional)
+                                </h4>
+                                <span data-i18n="exp2.period" class="text-sm text-skyAccent shrink-0">Concomitante à Graduação</span>
+                            </div>
+                            <p data-i18n="exp2.org" class="text-sm text-cobaltHover print-dark-text">
+                                Pró-Reitoria — Universidade Federal do Cariri (UFCA)
+                            </p>
+                            <p data-i18n="exp2.summary" class="text-sm text-iceWhite/80 print-muted-text leading-relaxed">
+                                Selecionado para solucionar um gargalo operacional interno no tratamento e fluxo de informações institucionais, assumindo de forma autônoma e ponta a ponta toda a arquitetura, desenvolvimento e implantação em produção.
+                            </p>
+                            <ul class="space-y-2 text-sm text-iceWhite/80 print-muted-text leading-relaxed pt-1 list-disc list-inside marker:text-cobalt">
+                                <li data-i18n="exp2.b1">Criação de scripts automatizados para consumo, extração e tratamento de dados provenientes de APIs governamentais.</li>
+                                <li data-i18n="exp2.b2">Modelagem de base de dados centralizada e construção de dashboards analíticos para apoiar a tomada de decisão da gestão.</li>
+                                <li data-i18n="exp2.b3">Conteinerização completa da stack com Docker e deploy em servidor Linux Ubuntu Server.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 3. Compass UOL (QA Engineering Intern) -->
+                        <article class="space-y-3 pt-6 border-t border-skyAccent/10">
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                                <h4 data-i18n="exp3.role" class="text-xl font-normal text-iceWhite print-dark-text">
+                                    Estagiário de Engenharia de Qualidade (QA)
+                                </h4>
+                                <span data-i18n="exp3.period" class="text-sm text-skyAccent shrink-0">Jul 2025 – Dez 2025</span>
+                            </div>
+                            <p class="text-sm text-cobaltHover print-dark-text">Compass UOL</p>
+                            <ul class="space-y-2 text-sm text-iceWhite/80 print-muted-text leading-relaxed pt-1 list-disc list-inside marker:text-cobalt">
+                                <li data-i18n="exp3.b1">Planejamento e execução de testes funcionais e de integração em aplicações corporativas de grande porte.</li>
+                                <li data-i18n="exp3.b2">Identificação, documentação e rastreamento de falhas de software ao longo do ciclo de desenvolvimento.</li>
+                                <li data-i18n="exp3.b3">Atuação conjunta com desenvolvedores para acelerar correções, elevar a confiabilidade do código e estabilizar releases em produção.</li>
+                            </ul>
+                        </article>
+
+                        <!-- 4. BRISA / UFCA (Software Development Resident) -->
+                        <article class="space-y-3 pt-6 border-t border-skyAccent/10">
+                            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                                <h4 data-i18n="exp4.role" class="text-xl font-normal text-iceWhite print-dark-text">
+                                    Residente de Desenvolvimento de Software
+                                </h4>
+                                <span data-i18n="exp4.period" class="text-sm text-skyAccent shrink-0">Mar 2024 – Ago 2024</span>
+                            </div>
+                            <p data-i18n="exp4.org" class="text-sm text-cobaltHover print-dark-text">
+                                Programa BRISA — Universidade Federal do Cariri (UFCA)
+                            </p>
+                            <ul class="space-y-2 text-sm text-iceWhite/80 print-muted-text leading-relaxed pt-1 list-disc list-inside marker:text-cobalt">
+                                <li data-i18n="exp4.b1">Desenvolvimento full stack de aplicações web responsivas utilizando React e Next.js no front-end.</li>
+                                <li data-i18n="exp4.b2">Integração de APIs RESTful e bancos de dados relacionais PostgreSQL para entregas escaláveis.</li>
+                                <li data-i18n="exp4.b3">Colaboração contínua em equipes multidisciplinares sob metodologias ágeis.</li>
+                            </ul>
+                        </article>
+                    </div>
+
+                    <!-- Coluna Direita (5 cols): Certificação AWS, Formação Acadêmica & Idioma -->
+                    <div class="lg:col-span-5 space-y-10">
+                        
+                        <!-- Destaque Certificação AWS -->
+                        <div class="p-7 rounded-2xl bg-skyCard text-navyDeep print-card space-y-3" style="border-top-right-radius: 48px;">
+                            <div class="flex items-center justify-between">
+                                <span data-i18n="resume.certKicker" class="text-xs uppercase tracking-[0.12em] text-navyDeep/75">Certificação Oficial</span>
+                                <span class="text-xs px-2.5 py-0.5 rounded-full bg-cobalt text-iceWhite">CLF-C02</span>
+                            </div>
+                            <h3 class="text-[22px] leading-[1.25em] font-normal text-navyDeep">
+                                AWS Certified Cloud Practitioner
+                            </h3>
+                            <p data-i18n="resume.certDesc" class="text-sm text-navyDeep/80">
+                                Amazon Web Services — Fundamentos de arquitetura em nuvem, segurança, IAM, redes, computação, custos e governança.
+                            </p>
+                        </div>
+
+                        <!-- Formação Acadêmica -->
+                        <div class="space-y-4">
+                            <h3 data-i18n="resume.eduHeading" class="text-[24px] leading-[1.2em] font-normal text-iceWhite print-dark-text border-b border-skyAccent/15 pb-3">
+                                Formação Acadêmica
+                            </h3>
+                            <div class="space-y-1.5">
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <h4 data-i18n="resume.eduDegree" class="text-lg font-normal text-iceWhite print-dark-text">
+                                        Bacharelado em Ciência da Computação
+                                    </h4>
+                                    <span data-i18n="resume.eduPeriod" class="text-xs text-skyAccent shrink-0">2024 – Atual</span>
+                                </div>
+                                <p data-i18n="resume.eduSchool" class="text-sm text-iceWhite/75 print-muted-text">
+                                    Universidade Federal do Cariri (UFCA)
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Idiomas (Apenas Inglês B1/B2) -->
+                        <div class="space-y-4">
+                            <h3 data-i18n="resume.langHeading" class="text-[24px] leading-[1.2em] font-normal text-iceWhite print-dark-text border-b border-skyAccent/15 pb-3">
+                                Idiomas
+                            </h3>
+                            <div class="flex items-center justify-between py-2">
+                                <span data-i18n="resume.langName" class="text-base text-iceWhite print-dark-text">Inglês</span>
+                                <span data-i18n="resume.langLevel" class="text-sm px-3.5 py-1 rounded-full border border-cobalt bg-navyElevated text-skyAccent print-dark-text">
+                                    Intermediário (B1/B2)
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Card Resumo Executivo Bilíngue -->
+                        <div class="p-6 rounded-2xl border border-skyAccent/20 bg-navyDeep/70 print-card space-y-3 no-print">
+                            <span data-i18n="resume.bilingualNoteTitle" class="text-xs uppercase tracking-[0.12em] text-skyAccent block">
+                                Currículo Bilíngue (PT / EN)
+                            </span>
+                            <p data-i18n="resume.bilingualNoteDesc" class="text-xs text-iceWhite/75 leading-relaxed">
+                                Alterne entre PT e EN no topo da página para ler ou copiar sua narrativa profissional completa em Português ou Inglês.
+                            </p>
+                            <div class="flex items-center gap-2 pt-1">
+                                <button onclick="setLanguage('pt')" class="px-3 py-1.5 rounded-full border border-skyAccent/30 text-xs text-iceWhite hover:border-cobalt transition-colors cursor-pointer">
+                                    Português (PT-BR)
+                                </button>
+                                <button onclick="setLanguage('en')" class="px-3 py-1.5 rounded-full border border-skyAccent/30 text-xs text-iceWhite hover:border-cobalt transition-colors cursor-pointer">
+                                    English (International)
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Stack Técnica Categorizada em 4 Domínios -->
+                <div class="space-y-6 pt-6 border-t border-skyAccent/15">
+                    <h3 data-i18n="resume.stackHeading" class="text-[24px] leading-[1.2em] font-normal text-iceWhite print-dark-text">
+                        Stack Técnica
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <!-- 1. Linguagens -->
+                        <div class="p-6 rounded-2xl border border-skyAccent/15 bg-navyDeep/70 print-card space-y-4">
+                            <h4 data-i18n="stack.cat1" class="text-xs uppercase tracking-[0.12em] text-skyAccent">Linguagens</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">Java</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">Python</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">TypeScript</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">JavaScript</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">C</span>
+                            </div>
+                        </div>
+
+                        <!-- 2. Frameworks & Web -->
+                        <div class="p-6 rounded-2xl border border-skyAccent/15 bg-navyDeep/70 print-card space-y-4">
+                            <h4 data-i18n="stack.cat2" class="text-xs uppercase tracking-[0.12em] text-skyAccent">Frameworks &amp; Web</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">Spring Boot</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">Django</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">React</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">Next.js</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">REST APIs</span>
+                            </div>
+                        </div>
+
+                        <!-- 3. Dados, Cloud & DevOps -->
+                        <div class="p-6 rounded-2xl border border-skyAccent/15 bg-navyDeep/70 print-card space-y-4">
+                            <h4 data-i18n="stack.cat3" class="text-xs uppercase tracking-[0.12em] text-skyAccent">Dados, Cloud &amp; DevOps</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">PostgreSQL</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">MySQL</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">AWS</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">Docker</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">Ubuntu Server</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">Git · CI/CD</span>
+                            </div>
+                        </div>
+
+                        <!-- 4. Embarcados & Edge AI -->
+                        <div class="p-6 rounded-2xl border border-skyAccent/15 bg-navyDeep/70 print-card space-y-4">
+                            <h4 data-i18n="stack.cat4" class="text-xs uppercase tracking-[0.12em] text-skyAccent">Embarcados &amp; Edge AI</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">RTOS</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">MQTT (IoT)</span>
+                                <span data-i18n="stack.cv" class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">Visão Computacional</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">MLOps</span>
+                                <span class="px-3 py-1.5 rounded-full bg-navyElevated text-iceWhite text-xs border border-skyAccent/15 print-card">Raspberry Pi 5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             SEÇÃO 3: PROJETOS (4 ESTUDOS DE CASO & SISTEMAS)
+             ================================================================== -->
+        <section id="projetos" class="scroll-section border-b border-skyAccent/10">
+            <div class="max-w-[1140px] mx-auto px-6 lg:px-10 py-20 lg:py-24 space-y-16">
+                
+                <!-- Cabeçalho de Projetos -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-skyAccent/15 pb-10">
+                    <div class="space-y-3">
+                        <span data-i18n="projects.kicker" class="text-xs uppercase tracking-[0.14em] text-skyAccent block">02 // Engenharia Aplicada</span>
+                        <h2 data-i18n="projects.title" class="section-title">Projetos.</h2>
+                        <p data-i18n="projects.subtitle" class="text-base text-iceWhite/75 max-w-2xl">
+                            Sistemas desenvolvidos em produção institucional, pesquisa aplicada em Edge AI/IoT, engenharia de dados e aplicações web interativas.
+                        </p>
+                    </div>
+                    <a href="https://github.com/Aqu4tro" target="_blank" rel="noopener noreferrer" class="btn-editorial-secondary">
+                        GitHub (@Aqu4tro) ↗
+                    </a>
+                </div>
+
+                <!-- Grade Editorial Assimétrica de 4 Projetos -->
+                <div class="space-y-10">
+
+                    <!-- PROJETO 01: Solução Institucional de Dados & Dashboards (Pró-Reitoria UFCA) -->
+                    <article class="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-skyAccent/25">
+                        <div class="lg:col-span-5 bg-skyCard text-navyDeep p-8 sm:p-10 flex flex-col justify-between" style="border-top-right-radius: 64px;">
+                            <div class="space-y-3">
+                                <span data-i18n="proj1.tag" class="text-xs uppercase tracking-[0.14em] text-navyDeep/70 block">01 · Produção Institucional (UFCA)</span>
+                                <h3 data-i18n="proj1.title" class="font-display text-2xl sm:text-3xl tracking-[-0.03em] font-normal text-navyDeep">
+                                    Solução Institucional de Dados &amp; Dashboards
+                                </h3>
+                                <p data-i18n="proj1.desc" class="text-sm text-navyDeep/80 leading-relaxed">
+                                    Engenharia ponta a ponta para extração automatizada de APIs governamentais, consolidação de base de dados e inteligência analítica para Pró-Reitoria da UFCA.
+                                </p>
+                            </div>
+
+                            <div class="pt-8 space-y-4">
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-full bg-navyDeep text-iceWhite text-xs">Python</span>
+                                    <span class="px-3 py-1 rounded-full bg-navyDeep text-iceWhite text-xs">APIs Gov</span>
+                                    <span class="px-3 py-1 rounded-full bg-navyDeep text-iceWhite text-xs">SQL</span>
+                                    <span class="px-3 py-1 rounded-full bg-navyDeep text-iceWhite text-xs">Docker</span>
+                                    <span class="px-3 py-1 rounded-full bg-navyDeep text-iceWhite text-xs">Ubuntu Server</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 bg-navySurface p-8 sm:p-10 grid grid-cols-1 sm:grid-cols-3 gap-6 items-start">
+                            <div class="space-y-2">
+                                <span data-i18n="proj.labelChallenge" class="text-xs uppercase tracking-[0.12em] text-skyAccent block">01. Gargalo</span>
+                                <p data-i18n="proj1.c1" class="text-sm text-iceWhite/80 leading-relaxed">
+                                    Fluxo manual e fragmentado no tratamento de informações administrativas provenientes de bases governamentais externas.
+                                </p>
+                            </div>
+                            <div class="space-y-2">
+                                <span data-i18n="proj.labelArch" class="text-xs uppercase tracking-[0.12em] text-skyAccent block">02. Arquitetura</span>
+                                <p data-i18n="proj1.c2" class="text-sm text-iceWhite/80 leading-relaxed">
+                                    Scripts automatizados de ingestão, banco relacional centralizado e dashboards analíticos empacotados em contêineres Docker.
+                                </p>
+                            </div>
+                            <div class="space-y-2">
+                                <span data-i18n="proj.labelResult" class="text-xs uppercase tracking-[0.12em] text-skyAccent block">03. Produção</span>
+                                <p data-i18n="proj1.c3" class="text-sm text-iceWhite/80 leading-relaxed">
+                                    Deploy completo em servidor Linux Ubuntu Server, entregando indicadores confiáveis para tomada de decisão da gestão.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJETO 02: Sistemas Embarcados & Edge AI (PNAAT / FIT) -->
+                    <article class="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-skyAccent/20">
+                        <div class="lg:col-span-5 bg-navyElevated p-8 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-skyAccent/15">
+                            <div class="space-y-3">
+                                <span data-i18n="proj2.tag" class="text-xs uppercase tracking-[0.14em] text-skyAccent block">02 · Residência Tecnológica (PNAAT / FIT)</span>
+                                <h3 data-i18n="proj2.title" class="font-display text-2xl sm:text-3xl tracking-[-0.03em] font-normal text-iceWhite">
+                                    Sistemas Embarcados &amp; Edge AI
+                                </h3>
+                                <p data-i18n="proj2.desc" class="text-sm text-iceWhite/75 leading-relaxed">
+                                    Inferência inteligente na borda combinando visão computacional, telemetria IoT e firmware em tempo real sobre hardware embarcado.
+                                </p>
+                            </div>
+
+                            <div class="pt-8 space-y-4">
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-full border border-skyAccent/30 text-iceWhite text-xs">C / RTOS</span>
+                                    <span class="px-3 py-1 rounded-full border border-skyAccent/30 text-iceWhite text-xs">MQTT</span>
+                                    <span class="px-3 py-1 rounded-full border border-skyAccent/30 text-iceWhite text-xs">Computer Vision</span>
+                                    <span class="px-3 py-1 rounded-full border border-skyAccent/30 text-iceWhite text-xs">MLOps</span>
+                                    <span class="px-3 py-1 rounded-full border border-skyAccent/30 text-iceWhite text-xs">Raspberry Pi 5</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 bg-navySurface/60 p-8 sm:p-10 grid grid-cols-1 sm:grid-cols-3 gap-6 items-start">
+                            <div class="space-y-2">
+                                <span data-i18n="proj.labelChallenge" class="text-xs uppercase tracking-[0.12em] text-cobaltHover block">01. Contexto</span>
+                                <p data-i18n="proj2.c1" class="text-sm text-iceWhite/80 leading-relaxed">
+                                    Executar modelos de inteligência artificial e telemetria com baixa latência diretamente no dispositivo de borda.
+                                </p>
+                            </div>
+                            <div class="space-y-2">
+                                <span data-i18n="proj.labelArch" class="text-xs uppercase tracking-[0.12em] text-cobaltHover block">02. Arquitetura</span>
+                                <p data-i18n="proj2.c2" class="text-sm text-iceWhite/80 leading-relaxed">
+                                    Firmware em C com RTOS, mensageria leve via MQTT e otimização de modelos de visão computacional para Raspberry Pi 5.
+                                </p>
+                            </div>
+                            <div class="space-y-2">
+                                <span data-i18n="proj.labelResult" class="text-xs uppercase tracking-[0.12em] text-cobaltHover block">03. Aplicação</span>
+                                <p data-i18n="proj2.c3" class="text-sm text-iceWhite/80 leading-relaxed">
+                                    Imersão empresarial (20h/sem) aplicando pipelines de MLOps e CI/CD em projetos reais de IoT e Edge AI.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROJETOS 03 & 04 EM GRADE DUPLA: Feed Analyze + 3D Create -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        
+                        <!-- PROJETO 03: Feed Analyze -->
+                        <article class="p-8 rounded-2xl border border-skyAccent/20 bg-navySurface/70 flex flex-col justify-between space-y-6">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs uppercase tracking-[0.14em] text-skyAccent">03 · Data &amp; Analytics</span>
+                                    <a href="https://github.com/Aqu4tro" target="_blank" rel="noopener noreferrer" class="text-xs text-skyAccent hover:underline">GitHub ↗</a>
+                                </div>
+                                <h3 class="font-display text-2xl sm:text-3xl tracking-[-0.02em] font-normal text-iceWhite">Feed Analyze</h3>
+                                <p data-i18n="proj3.desc" class="text-sm text-iceWhite/80 leading-relaxed">
+                                    Dashboard analítico desenvolvido com Python, Django e PostgreSQL para consumo, estruturação e visualização de indicadores provenientes de APIs externas.
+                                </p>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-3 py-1 rounded-full bg-navyElevated border border-skyAccent/20 text-xs text-iceWhite">Python</span>
+                                <span class="px-3 py-1 rounded-full bg-navyElevated border border-skyAccent/20 text-xs text-iceWhite">Django</span>
+                                <span class="px-3 py-1 rounded-full bg-navyElevated border border-skyAccent/20 text-xs text-iceWhite">PostgreSQL</span>
+                                <span class="px-3 py-1 rounded-full bg-navyElevated border border-skyAccent/20 text-xs text-iceWhite">REST APIs</span>
+                            </div>
+                        </article>
+
+                        <!-- PROJETO 04: 3D Create -->
+                        <article class="p-8 rounded-2xl border border-skyAccent/20 bg-navySurface/70 flex flex-col justify-between space-y-6">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs uppercase tracking-[0.14em] text-skyAccent">04 · Interactive Front-end</span>
+                                    <a href="https://github.com/Aqu4tro" target="_blank" rel="noopener noreferrer" class="text-xs text-skyAccent hover:underline">GitHub ↗</a>
+                                </div>
+                                <h3 class="font-display text-2xl sm:text-3xl tracking-[-0.02em] font-normal text-iceWhite">3D Create</h3>
+                                <p data-i18n="proj4.desc" class="text-sm text-iceWhite/80 leading-relaxed">
+                                    Aplicação web interativa de visualização tridimensional construída com React e Next.js, focada em performance de renderização e experiência fluida no navegador.
+                                </p>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-3 py-1 rounded-full bg-navyElevated border border-skyAccent/20 text-xs text-iceWhite">React</span>
+                                <span class="px-3 py-1 rounded-full bg-navyElevated border border-skyAccent/20 text-xs text-iceWhite">Next.js</span>
+                                <span class="px-3 py-1 rounded-full bg-navyElevated border border-skyAccent/20 text-xs text-iceWhite">TypeScript</span>
+                                <span class="px-3 py-1 rounded-full bg-navyElevated border border-skyAccent/20 text-xs text-iceWhite">3D Web</span>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <!-- Faixa Repositórios GitHub -->
+                    <div class="p-8 rounded-2xl border border-cobalt/50 bg-navySurface/80 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <div class="space-y-1.5">
+                            <span data-i18n="projects.githubTag" class="text-xs uppercase tracking-[0.14em] text-skyAccent block">Código Aberto &amp; Experimentos</span>
+                            <h3 data-i18n="projects.githubTitle" class="text-xl sm:text-2xl font-normal text-iceWhite">
+                                Explore todos os repositórios em github.com/Aqu4tro
+                            </h3>
+                        </div>
+                        <a href="https://github.com/Aqu4tro" target="_blank" rel="noopener noreferrer" data-i18n="projects.githubBtn" class="btn-editorial-primary shrink-0">
+                            Acessar GitHub ↗
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             SEÇÃO 4: CONTATO DIRETO
+             ================================================================== -->
+        <section id="contato" class="scroll-section bg-navySurface/30">
+            <div class="max-w-[1140px] mx-auto px-6 lg:px-10 py-20 lg:py-24 space-y-14">
+                
+                <div class="border-b border-skyAccent/15 pb-10 space-y-3">
+                    <span data-i18n="contact.kicker" class="text-xs uppercase tracking-[0.14em] text-skyAccent block">03 // Conexão Direta</span>
+                    <h2 data-i18n="contact.title" class="section-title">Contato.</h2>
+                    <p data-i18n="contact.subtitle" class="text-base text-iceWhite/75 max-w-2xl">
+                        Aberto a oportunidades em Engenharia de Software Full Stack, Back-end (Java / Spring Boot / Python), Cloud (AWS), Engenharia de Dados ou Sistemas Embarcados com Edge AI.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Coluna Esquerda: Cartão Azul-Gelo com Canais Diretos -->
+                    <div class="lg:col-span-5">
+                        <div class="p-8 bg-skyCard text-navyDeep space-y-6" style="border-top-right-radius: 72px; border-bottom-left-radius: 14px; border-bottom-right-radius: 14px;">
+                            <div class="space-y-1">
+                                <span data-i18n="contact.locLabel" class="text-xs uppercase tracking-[0.12em] text-navyDeep/70">Localização</span>
+                                <p data-i18n="contact.locValue" class="text-lg font-normal text-navyDeep">Juazeiro do Norte, Ceará — Brasil</p>
+                                <p data-i18n="contact.locMode" class="text-xs text-navyDeep/75">Atuação remota ou híbrida</p>
+                            </div>
+
+                            <div class="space-y-4 pt-4 border-t border-navyDeep/20">
+                                <div>
+                                    <span data-i18n="contact.emailLabel" class="text-xs uppercase tracking-[0.12em] text-navyDeep/70 block mb-1">E-mail Direto</span>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <a href="mailto:jonathaspasco77@gmail.com" class="text-sm sm:text-base text-navyDeep underline underline-offset-4 break-all">
+                                            jonathaspasco77@gmail.com
+                                        </a>
+                                        <button onclick="copyText('jonathaspasco77@gmail.com', 'E-mail')" data-i18n="contact.copyBtn" class="px-3 py-1 rounded-full bg-navyDeep text-iceWhite text-xs shrink-0 hover:bg-cobalt transition-colors cursor-pointer">
+                                            Copiar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <span data-i18n="contact.phoneLabel" class="text-xs uppercase tracking-[0.12em] text-navyDeep/70 block mb-1">Telefone / WhatsApp</span>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <a href="https://wa.me/5588992529125" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base text-navyDeep underline underline-offset-4">
+                                            +55 (88) 99252-9125
+                                        </a>
+                                        <button onclick="copyText('+55 (88) 99252-9125', 'Telefone')" data-i18n="contact.copyBtn" class="px-3 py-1 rounded-full bg-navyDeep text-iceWhite text-xs shrink-0 hover:bg-cobalt transition-colors cursor-pointer">
+                                            Copiar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-3 pt-4 border-t border-navyDeep/20">
+                                <a href="https://www.linkedin.com/in/jonathas-levi/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-navyDeep text-xs text-navyDeep hover:bg-navyDeep hover:text-iceWhite transition-colors">
+                                    LinkedIn ↗
+                                </a>
+                                <a href="https://github.com/Aqu4tro" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-navyDeep text-xs text-navyDeep hover:bg-navyDeep hover:text-iceWhite transition-colors">
+                                    GitHub (@Aqu4tro) ↗
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita: Formulário Editorial Funcional -->
+                    <div class="lg:col-span-7">
+                        <form onsubmit="handleContactSubmit(event)" class="p-8 rounded-2xl border border-skyAccent/20 bg-navyDeep/70 space-y-6">
+                            <h3 data-i18n="contact.formTitle" class="text-[24px] leading-[1.2em] font-normal text-iceWhite">
+                                Enviar uma mensagem
+                            </h3>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div class="space-y-2">
+                                    <label for="contact-name" data-i18n="contact.fieldName" class="text-xs uppercase tracking-[0.1em] text-skyAccent/80 block">Seu Nome</label>
+                                    <input id="contact-name" type="text" required placeholder="Ex: Marina Silva" class="w-full bg-navySurface border border-skyAccent/20 rounded-xl px-4 py-3 text-sm text-iceWhite placeholder:text-iceWhite/35 focus:outline-none focus:border-cobalt">
+                                </div>
+                                <div class="space-y-2">
+                                    <label for="contact-email" data-i18n="contact.fieldEmail" class="text-xs uppercase tracking-[0.1em] text-skyAccent/80 block">Seu E-mail</label>
+                                    <input id="contact-email" type="email" required placeholder="voce@empresa.com" class="w-full bg-navySurface border border-skyAccent/20 rounded-xl px-4 py-3 text-sm text-iceWhite placeholder:text-iceWhite/35 focus:outline-none focus:border-cobalt">
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="contact-subject" data-i18n="contact.fieldSubject" class="text-xs uppercase tracking-[0.1em] text-skyAccent/80 block">Assunto</label>
+                                <input id="contact-subject" type="text" required placeholder="Oportunidade Full Stack / Cloud / Edge AI" class="w-full bg-navySurface border border-skyAccent/20 rounded-xl px-4 py-3 text-sm text-iceWhite placeholder:text-iceWhite/35 focus:outline-none focus:border-cobalt">
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="contact-message" data-i18n="contact.fieldMessage" class="text-xs uppercase tracking-[0.1em] text-skyAccent/80 block">Mensagem</label>
+                                <textarea id="contact-message" rows="4" required placeholder="Escreva os detalhes da oportunidade ou projeto..." class="w-full bg-navySurface border border-skyAccent/20 rounded-xl px-4 py-3 text-sm text-iceWhite placeholder:text-iceWhite/35 focus:outline-none focus:border-cobalt"></textarea>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                                <span data-i18n="contact.formHint" class="text-xs text-iceWhite/55">Abre diretamente no seu aplicativo de e-mail padrão.</span>
+                                <button type="submit" data-i18n="contact.formSubmit" class="btn-editorial-primary">
+                                    Preparar E-mail
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         RODAPÉ CONTÍNUO COM MODAIS INSTITUCIONAIS DISCRETOS
+         ====================================================================== -->
+    <footer class="w-full bg-navyDeep border-t border-skyAccent/15">
+        <div class="max-w-[1265px] mx-auto px-6 lg:px-10 min-h-[86px] py-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-[13px] text-iceWhite/75">
+            
+            <!-- Links Institucionais & Navegação -->
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="#sobre" data-i18n="footer.top" class="hover:text-skyAccent transition-colors">Topo ↑</a>
+                <button onclick="openLegalModal('privacy')" data-i18n="footer.privacy" class="hover:text-skyAccent transition-colors cursor-pointer">
+                    Política de Privacidade
+                </button>
+                <button onclick="openLegalModal('accessibility')" data-i18n="footer.accessibility" class="hover:text-skyAccent transition-colors cursor-pointer">
+                    Declaração de Acessibilidade
+                </button>
+            </div>
+
+            <!-- Contatos Diretos -->
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="mailto:jonathaspasco77@gmail.com" class="hover:text-skyAccent transition-colors">
+                    jonathaspasco77@gmail.com
+                </a>
+                <a href="https://wa.me/5588992529125" target="_blank" rel="noopener noreferrer" class="hover:text-skyAccent transition-colors">
+                    +55 (88) 99252-9125
+                </a>
+            </div>
+
+            <!-- Redes Sociais & Assinatura -->
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="https://www.linkedin.com/in/jonathas-levi/" target="_blank" rel="noopener noreferrer" class="hover:text-skyAccent transition-colors">
+                    LinkedIn
+                </a>
+                <a href="https://github.com/Aqu4tro" target="_blank" rel="noopener noreferrer" class="hover:text-skyAccent transition-colors">
+                    GitHub
+                </a>
+                <span class="text-iceWhite/50">© 2026 Jonathas Levi</span>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Modal Discreto para Política de Privacidade / Declaração de Acessibilidade -->
+    <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="hidden fixed inset-0 z-50 bg-navyDeep/80 backdrop-blur-sm flex items-center justify-center p-6 no-print">
+        <div class="bg-navySurface border border-skyAccent/25 rounded-2xl max-w-lg w-full p-7 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-skyAccent/15 pb-3">
+                <h3 id="legal-modal-title" class="text-lg font-normal text-iceWhite">Política de Privacidade</h3>
+                <button onclick="closeLegalModal()" aria-label="Fechar modal" class="text-skyAccent hover:text-iceWhite text-xl leading-none px-2 cursor-pointer">×</button>
+            </div>
+            <p id="legal-modal-body" class="text-sm text-iceWhite/80 leading-relaxed"></p>
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeLegalModal()" data-i18n="modal.close" class="btn-editorial-primary">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         SCRIPTS: TRADUÇÃO BILÍNGUE (PT-BR / EN), BIO COMPLETA, SCROLLSPY & CLIPBOARD
+         ====================================================================== -->
+    <script>
+        let currentLang = 'pt';
+        let isBioExpanded = false;
+
+        const i18nData = {
+            pt: {
+                'nav.about': 'Sobre',
+                'nav.resume': 'Currículo',
+                'nav.projects': 'Projetos',
+                'nav.contact': 'Contato',
+                'hero.edition': 'Edição 2026 — Portfólio',
+                'hero.location': 'Juazeiro do Norte, CE — Brasil',
+                'hero.cardTagline': 'Back-end · Dados · QA · Cloud · Edge AI',
+                'hero.greeting': 'Olá.',
+                'hero.lead': 'Minha trajetória na área de tecnologia é marcada pela atuação prática em todo o ciclo de vida do desenvolvimento de software — desde a concepção arquitetural e engenharia de dados até a qualidade, conteinerização e sistemas embarcados com Inteligência Artificial.',
+                'bio.p1': 'Atualmente, atuo como Residente Tecnológico em Sistemas Embarcados e Inteligência Artificial na Borda (Edge AI) pelo Programa Nacional de Aprendizado Acelerado em Tecnologia (PNAAT), iniciativa coordenada pelo Ministério da Ciência, Tecnologia e Inovações (MCTI) e executada pelo Flextronics Instituto de Tecnologia (FIT) com apoio da Softex. Após passar pelas etapas de capacitação teórica e prática intensiva em laboratório — envolvendo eletrônica, linguagem C, RTOS, protocolos IoT (MQTT), visão computacional, MLOps, CI/CD e otimização de modelos para hardware como Raspberry Pi 5 —, encontro-me na fase de Residência Colaborativa (imersão empresarial), dedicando 20 horas semanais ao desenvolvimento de projetos reais em empresa parceira sob mentoria técnica especializada.',
+                'bio.p2': 'Paralelamente à minha graduação em Ciência da Computação na Universidade Federal do Cariri (UFCA), fui selecionado como bolsista desenvolvedor por uma Pró-Reitoria da instituição para resolver um gargalo operacional interno no tratamento e fluxo de informações. Nesse projeto, atuei de forma autônoma e ponta a ponta na construção e implantação da solução completa: desenvolvi scripts automatizados para consumo e extração de dados de APIs governamentais, estruturei uma base de armazenamento centralizada para consolidar essas informações e criei dashboards analíticos para apoiar a tomada de decisão da gestão, empacotando toda a aplicação com Docker em um servidor Linux Ubuntu Server.',
+                'bio.p3': 'Anteriormente, no segundo semestre de 2025 (julho a dezembro), atuei como Estagiário de Engenharia de Qualidade (QA) na Compass UOL, planejando e executando testes funcionais e de integração em aplicações empresariais de grande porte. Minha primeira experiência imersiva ocorreu entre março e agosto de 2024 como Residente de Desenvolvimento de Software no programa BRISA / UFCA, desenvolvendo aplicações web full stack com React, Next.js, APIs RESTful e PostgreSQL em equipes ágeis.',
+                'bio.p4': 'Complementando essa vivência prática, possuo a certificação AWS Certified Cloud Practitioner (CLF-C02) e domínio técnico em Java (Spring Boot), Python (Django), TypeScript, JavaScript, C, PostgreSQL, MySQL, AWS, Docker, Linux e Git.',
+                'hero.ctaResume': 'Currículo',
+                'hero.ctaProjects': 'Projetos',
+                'resume.kicker': '01 // Trajetória & Credenciais',
+                'resume.title': 'Currículo.',
+                'resume.subtitle': 'Jonathas Levi Pascoal Palmeira — Full Stack Software Engineer & Edge AI Resident · Juazeiro do Norte, Ceará, Brasil.',
+                'resume.btnPrint': 'Imprimir / Salvar PDF',
+                'resume.btnCopyBio': 'Copiar Resumo Completo',
+                'resume.expHeading': 'Experiência Profissional',
+                'exp1.role': 'Residente Tecnológico em Sistemas Embarcados & Edge AI',
+                'exp1.period': 'Atual · 20h/sem (Residência Colaborativa)',
+                'exp1.org': 'PNAAT — Ministério da Ciência, Tecnologia e Inovações (MCTI) · Flextronics Instituto de Tecnologia (FIT) · Softex',
+                'exp1.summary': 'Após capacitação teórica e prática intensiva em laboratório, atuo na etapa de Residência Colaborativa (imersão empresarial), desenvolvendo soluções reais de IoT e Inteligência Artificial na Borda em empresa parceira sob mentoria técnica especializada.',
+                'exp1.b1': 'Desenvolvimento embarcado em linguagem C, sistemas operacionais de tempo real (RTOS) e protocolos IoT (MQTT).',
+                'exp1.b2': 'Pipelines de visão computacional, MLOps, CI/CD e otimização de modelos de IA para hardware embarcado como Raspberry Pi 5.',
+                'exp1.b3': 'Imersão empresarial dedicada à entrega de projetos aplicados de IoT e Edge AI em ambiente produtivo.',
+                'exp2.role': 'Desenvolvedor Full Stack & Dados (Bolsista Institucional)',
+                'exp2.period': 'Concomitante à Graduação',
+                'exp2.org': 'Pró-Reitoria — Universidade Federal do Cariri (UFCA)',
+                'exp2.summary': 'Selecionado para solucionar um gargalo operacional interno no tratamento e fluxo de informações institucionais, assumindo de forma autônoma e ponta a ponta toda a arquitetura, desenvolvimento e implantação em produção.',
+                'exp2.b1': 'Criação de scripts automatizados para consumo, extração e tratamento de dados provenientes de APIs governamentais.',
+                'exp2.b2': 'Modelagem de base de dados centralizada e construção de dashboards analíticos para apoiar a tomada de decisão da gestão.',
+                'exp2.b3': 'Conteinerização completa da stack com Docker e deploy em servidor Linux Ubuntu Server.',
+                'exp3.role': 'Estagiário de Engenharia de Qualidade (QA)',
+                'exp3.period': 'Jul 2025 – Dez 2025',
+                'exp3.b1': 'Planejamento e execução de testes funcionais e de integração em aplicações corporativas de grande porte.',
+                'exp3.b2': 'Identificação, documentação e rastreamento de falhas de software ao longo do ciclo de desenvolvimento.',
+                'exp3.b3': 'Atuação conjunta com desenvolvedores para acelerar correções, elevar a confiabilidade do código e estabilizar releases em produção.',
+                'exp4.role': 'Residente de Desenvolvimento de Software',
+                'exp4.period': 'Mar 2024 – Ago 2024',
+                'exp4.org': 'Programa BRISA — Universidade Federal do Cariri (UFCA)',
+                'exp4.b1': 'Desenvolvimento full stack de aplicações web responsivas utilizando React e Next.js no front-end.',
+                'exp4.b2': 'Integração de APIs RESTful e bancos de dados relacionais PostgreSQL para entregas escaláveis.',
+                'exp4.b3': 'Colaboração contínua em equipes multidisciplinares sob metodologias ágeis.',
+                'resume.certKicker': 'Certificação Oficial',
+                'resume.certDesc': 'Amazon Web Services — Fundamentos de arquitetura em nuvem, segurança, IAM, redes, computação, custos e governança.',
+                'resume.eduHeading': 'Formação Acadêmica',
+                'resume.eduDegree': 'Bacharelado em Ciência da Computação',
+                'resume.eduPeriod': '2024 – Atual',
+                'resume.eduSchool': 'Universidade Federal do Cariri (UFCA)',
+                'resume.langHeading': 'Idiomas',
+                'resume.langName': 'Inglês',
+                'resume.langLevel': 'Intermediário (B1/B2)',
+                'resume.bilingualNoteTitle': 'Currículo Bilíngue (PT / EN)',
+                'resume.bilingualNoteDesc': 'Alterne entre PT e EN no topo da página para ler ou copiar sua narrativa profissional completa em Português ou Inglês.',
+                'resume.stackHeading': 'Stack Técnica',
+                'stack.cat1': 'Linguagens',
+                'stack.cat2': 'Frameworks & Web',
+                'stack.cat3': 'Dados, Cloud & DevOps',
+                'stack.cat4': 'Embarcados & Edge AI',
+                'stack.cv': 'Visão Computacional',
+                'projects.kicker': '02 // Engenharia Aplicada',
+                'projects.title': 'Projetos.',
+                'projects.subtitle': 'Sistemas desenvolvidos em produção institucional, pesquisa aplicada em Edge AI/IoT, engenharia de dados e aplicações web interativas.',
+                'proj.labelChallenge': '01. Contexto',
+                'proj.labelArch': '02. Arquitetura',
+                'proj.labelResult': '03. Entrega',
+                'proj1.tag': '01 · Produção Institucional (UFCA)',
+                'proj1.title': 'Solução Institucional de Dados & Dashboards',
+                'proj1.desc': 'Engenharia ponta a ponta para extração automatizada de APIs governamentais, consolidação de base de dados e inteligência analítica para Pró-Reitoria da UFCA.',
+                'proj1.c1': 'Fluxo manual e fragmentado no tratamento de informações administrativas provenientes de bases governamentais externas.',
+                'proj1.c2': 'Scripts automatizados de ingestão, banco relacional centralizado e dashboards analíticos empacotados em contêineres Docker.',
+                'proj1.c3': 'Deploy completo em servidor Linux Ubuntu Server, entregando indicadores confiáveis para tomada de decisão da gestão.',
+                'proj2.tag': '02 · Residência Tecnológica (PNAAT / FIT)',
+                'proj2.title': 'Sistemas Embarcados & Edge AI',
+                'proj2.desc': 'Inferência inteligente na borda combinando visão computacional, telemetria IoT e firmware em tempo real sobre hardware embarcado.',
+                'proj2.c1': 'Executar modelos de inteligência artificial e telemetria com baixa latência diretamente no dispositivo de borda.',
+                'proj2.c2': 'Firmware em C com RTOS, mensageria leve via MQTT e otimização de modelos de visão computacional para Raspberry Pi 5.',
+                'proj2.c3': 'Imersão empresarial (20h/sem) aplicando pipelines de MLOps e CI/CD em projetos reais de IoT e Edge AI.',
+                'proj3.desc': 'Dashboard analítico desenvolvido com Python, Django e PostgreSQL para consumo, estruturação e visualização de indicadores provenientes de APIs externas.',
+                'proj4.desc': 'Aplicação web interativa de visualização tridimensional construída com React e Next.js, focada em performance de renderização e experiência fluida no navegador.',
+                'projects.githubTag': 'Código Aberto & Experimentos',
+                'projects.githubTitle': 'Explore todos os repositórios em github.com/Aqu4tro',
+                'projects.githubBtn': 'Acessar GitHub ↗',
+                'contact.kicker': '03 // Conexão Direta',
+                'contact.title': 'Contato.',
+                'contact.subtitle': 'Aberto a oportunidades em Engenharia de Software Full Stack, Back-end (Java / Spring Boot / Python), Cloud (AWS), Engenharia de Dados ou Sistemas Embarcados com Edge AI.',
+                'contact.locLabel': 'Localização',
+                'contact.locValue': 'Juazeiro do Norte, Ceará — Brasil',
+                'contact.locMode': 'Atuação remota ou híbrida',
+                'contact.emailLabel': 'E-mail Direto',
+                'contact.phoneLabel': 'Telefone / WhatsApp',
+                'contact.copyBtn': 'Copiar',
+                'contact.formTitle': 'Enviar uma mensagem',
+                'contact.fieldName': 'Seu Nome',
+                'contact.fieldEmail': 'Seu E-mail',
+                'contact.fieldSubject': 'Assunto',
+                'contact.fieldMessage': 'Mensagem',
+                'contact.formHint': 'Abre diretamente no seu aplicativo de e-mail padrão.',
+                'contact.formSubmit': 'Preparar E-mail',
+                'footer.top': 'Topo ↑',
+                'footer.privacy': 'Política de Privacidade',
+                'footer.accessibility': 'Declaração de Acessibilidade',
+                'modal.close': 'Fechar'
+            },
+            en: {
+                'nav.about': 'About',
+                'nav.resume': 'Resume',
+                'nav.projects': 'Projects',
+                'nav.contact': 'Contact',
+                'hero.edition': '2026 Edition — Portfolio',
+                'hero.location': 'Juazeiro do Norte, CE — Brazil',
+                'hero.cardTagline': 'Back-end · Data · QA · Cloud · Edge AI',
+                'hero.greeting': 'Hello.',
+                'hero.lead': 'My background in software engineering is defined by hands-on experience across the entire software development lifecycle—spanning backend architecture, data engineering, quality assurance, containerized deployments, and Embedded Systems with Edge AI.',
+                'bio.p1': 'Currently, I serve as a Technological Resident in Embedded Systems and Edge AI under the National Program for Accelerated Learning in Technology (PNAAT), an initiative coordinated by Brazil\'s Ministry of Science, Technology and Innovation (MCTI) and executed by the Flextronics Institute of Technology (FIT) in partnership with Softex. Following intensive theoretical and hands-on laboratory training covering C programming, RTOS, IoT protocols (MQTT), computer vision, MLOps, CI/CD, and model optimization for edge hardware such as Raspberry Pi 5, I am now in the Collaborative Residency phase—working 20 hours per week developing real-world IoT and Edge AI projects within a partner company under specialist mentorship.',
+                'bio.p2': 'Alongside my Bachelor\'s degree in Computer Science at the Federal University of Cariri (UFCA), I was selected as a software developer for a University Pro-Rectory to streamline their internal information and data workflows. I engineered and deployed an end-to-end solution from scratch: writing automated scripts to ingest data from government APIs, designing a centralized database to consolidate institutional records, and building analytical dashboards to support administrative decision-making, containerizing the entire stack with Docker on an Ubuntu Linux Server.',
+                'bio.p3': 'Previously, from July to December 2025, I worked as a QA Engineering Intern at Compass UOL, executing functional and integration testing across large-scale applications to ensure timely bug fixes, higher code quality, and stable production releases. My earlier industry experience took place from March to August 2024 as a Software Development Resident at BRISA / UFCA, building responsive web interfaces with React and Next.js and integrating RESTful APIs with PostgreSQL databases within Agile teams.',
+                'bio.p4': 'This practical background is backed by my AWS Certified Cloud Practitioner (CLF-C02) certification and technical proficiency across Java (Spring Boot), Python (Django), TypeScript, JavaScript, C, PostgreSQL, MySQL, AWS, Docker, Linux, and Git.',
+                'hero.ctaResume': 'Resume',
+                'hero.ctaProjects': 'Projects',
+                'resume.kicker': '01 // Background & Credentials',
+                'resume.title': 'Resume.',
+                'resume.subtitle': 'Jonathas Levi Pascoal Palmeira — Full Stack Software Engineer & Edge AI Resident · Juazeiro do Norte, Ceará, Brazil.',
+                'resume.btnPrint': 'Print / Save PDF',
+                'resume.btnCopyBio': 'Copy Full Summary',
+                'resume.expHeading': 'Work Experience',
+                'exp1.role': 'Technological Resident in Embedded Systems & Edge AI',
+                'exp1.period': 'Current · 20h/week (Collaborative Residency)',
+                'exp1.org': 'PNAAT — Ministry of Science, Technology and Innovation (MCTI) · Flextronics Institute of Technology (FIT) · Softex',
+                'exp1.summary': 'Following intensive theoretical and laboratory training, I am currently in the Collaborative Residency corporate immersion stage, building real-world IoT and Edge AI projects within a partner company under specialist mentorship.',
+                'exp1.b1': 'Embedded systems programming in C, Real-Time Operating Systems (RTOS), and IoT protocols (MQTT).',
+                'exp1.b2': 'Computer vision pipelines, MLOps, CI/CD, and AI model optimization for edge hardware such as Raspberry Pi 5.',
+                'exp1.b3': 'Corporate immersion focused on delivering production-grade IoT and Edge AI solutions.',
+                'exp2.role': 'Full Stack & Data Software Developer (Institutional Fellow)',
+                'exp2.period': 'Concurrent with B.Sc.',
+                'exp2.org': 'University Pro-Rectory — Federal University of Cariri (UFCA)',
+                'exp2.summary': 'Selected to resolve an internal operational bottleneck in institutional data workflows, architecting, building, and deploying an end-to-end production system from scratch.',
+                'exp2.b1': 'Engineered automated scripts to extract, transform, and ingest records from government APIs.',
+                'exp2.b2': 'Designed a centralized relational database and built analytical dashboards to support executive decision-making.',
+                'exp2.b3': 'Containerized the entire application stack with Docker and deployed it on an Ubuntu Linux Server.',
+                'exp3.role': 'QA Engineering Intern',
+                'exp3.period': 'Jul 2025 – Dec 2025',
+                'exp3.b1': 'Planned and executed functional and integration testing across large-scale enterprise applications.',
+                'exp3.b2': 'Identified, documented, and tracked software defects throughout the development lifecycle.',
+                'exp3.b3': 'Collaborated closely with engineering teams to accelerate bug fixes, raise code quality, and stabilize production releases.',
+                'exp4.role': 'Software Development Resident',
+                'exp4.period': 'Mar 2024 – Aug 2024',
+                'exp4.org': 'BRISA Program — Federal University of Cariri (UFCA)',
+                'exp4.b1': 'Built responsive full-stack web interfaces using React and Next.js on the front-end.',
+                'exp4.b2': 'Integrated RESTful APIs and PostgreSQL databases to deliver scalable web applications.',
+                'exp4.b3': 'Collaborated within cross-functional Agile teams.',
+                'resume.certKicker': 'Official Certification',
+                'resume.certDesc': 'Amazon Web Services — Cloud architecture fundamentals, security, IAM, networking, compute, billing, and governance.',
+                'resume.eduHeading': 'Education',
+                'resume.eduDegree': 'Bachelor of Computer Science',
+                'resume.eduPeriod': '2024 – Present',
+                'resume.eduSchool': 'Federal University of Cariri (UFCA)',
+                'resume.langHeading': 'Languages',
+                'resume.langName': 'English',
+                'resume.langLevel': 'Intermediate (B1/B2)',
+                'resume.bilingualNoteTitle': 'Bilingual Resume (PT / EN)',
+                'resume.bilingualNoteDesc': 'Switch between PT and EN in the top header to read or copy the complete professional narrative in Portuguese or English.',
+                'resume.stackHeading': 'Technical Stack',
+                'stack.cat1': 'Languages',
+                'stack.cat2': 'Frameworks & Web',
+                'stack.cat3': 'Data, Cloud & DevOps',
+                'stack.cat4': 'Embedded & Edge AI',
+                'stack.cv': 'Computer Vision',
+                'projects.kicker': '02 // Applied Engineering',
+                'projects.title': 'Projects.',
+                'projects.subtitle': 'Systems built for institutional production, applied Edge AI/IoT research, data engineering, and interactive web applications.',
+                'proj.labelChallenge': '01. Context',
+                'proj.labelArch': '02. Architecture',
+                'proj.labelResult': '03. Delivery',
+                'proj1.tag': '01 · Institutional Production (UFCA)',
+                'proj1.title': 'Institutional Data & Analytics Platform',
+                'proj1.desc': 'End-to-end engineering for automated government API ingestion, centralized database modeling, and analytical dashboards for a UFCA Pro-Rectory.',
+                'proj1.c1': 'Manual and fragmented administrative workflows for processing data from external government endpoints.',
+                'proj1.c2': 'Automated ingestion pipelines, centralized SQL storage, and analytical dashboards packaged with Docker.',
+                'proj1.c3': 'Production deployment on an Ubuntu Linux Server providing reliable KPIs for administrative leadership.',
+                'proj2.tag': '02 · Technological Residency (PNAAT / FIT)',
+                'proj2.title': 'Embedded Systems & Edge AI',
+                'proj2.desc': 'Low-latency edge intelligence combining computer vision, IoT telemetry, and real-time firmware on embedded hardware.',
+                'proj2.c1': 'Run AI inference and telemetry pipelines directly on resource-constrained edge hardware with minimal latency.',
+                'proj2.c2': 'C firmware on RTOS, lightweight MQTT messaging, and computer vision model optimization for Raspberry Pi 5.',
+                'proj2.c3': 'Corporate immersion (20h/week) applying MLOps and CI/CD pipelines to real-world IoT & Edge AI projects.',
+                'proj3.desc': 'Analytical dashboard engineered with Python, Django, and PostgreSQL to ingest, structure, and visualize metrics from external APIs.',
+                'proj4.desc': 'Interactive 3D web visualization application built with React and Next.js, focused on rendering performance and smooth browser interaction.',
+                'projects.githubTag': 'Open Source & Experiments',
+                'projects.githubTitle': 'Explore all repositories at github.com/Aqu4tro',
+                'projects.githubBtn': 'Open GitHub ↗',
+                'contact.kicker': '03 // Direct Connection',
+                'contact.title': 'Contact.',
+                'contact.subtitle': 'Open to opportunities in Full Stack Software Engineering, Back-end (Java / Spring Boot / Python), Cloud (AWS), Data Engineering, or Embedded Systems with Edge AI.',
+                'contact.locLabel': 'Location',
+                'contact.locValue': 'Juazeiro do Norte, Ceará — Brazil',
+                'contact.locMode': 'Remote or hybrid roles',
+                'contact.emailLabel': 'Direct Email',
+                'contact.phoneLabel': 'Phone / WhatsApp',
+                'contact.copyBtn': 'Copy',
+                'contact.formTitle': 'Send a message',
+                'contact.fieldName': 'Your Name',
+                'contact.fieldEmail': 'Your Email',
+                'contact.fieldSubject': 'Subject',
+                'contact.fieldMessage': 'Message',
+                'contact.formHint': 'Opens directly in your default email client.',
+                'contact.formSubmit': 'Compose Email',
+                'footer.top': 'Top ↑',
+                'footer.privacy': 'Privacy Policy',
+                'footer.accessibility': 'Accessibility Statement',
+                'modal.close': 'Close'
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+
+            const btnPt = document.getElementById('btn-lang-pt');
+            const btnEn = document.getElementById('btn-lang-en');
+
+            if (lang === 'pt') {
+                btnPt.className = 'lang-pill-active px-3 py-1 rounded-full text-xs tracking-wide transition-colors cursor-pointer';
+                btnPt.setAttribute('aria-pressed', 'true');
+                btnEn.className = 'lang-pill-inactive px-3 py-1 rounded-full text-xs tracking-wide transition-colors cursor-pointer';
+                btnEn.setAttribute('aria-pressed', 'false');
+            } else {
+                btnEn.className = 'lang-pill-active px-3 py-1 rounded-full text-xs tracking-wide transition-colors cursor-pointer';
+                btnEn.setAttribute('aria-pressed', 'true');
+                btnPt.className = 'lang-pill-inactive px-3 py-1 rounded-full text-xs tracking-wide transition-colors cursor-pointer';
+                btnPt.setAttribute('aria-pressed', 'false');
+            }
+
+            const dict = i18nData[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            updateBioToggleLabel();
+            showToast(lang === 'pt' ? 'Idioma alterado para Português (PT-BR).' : 'Language switched to English (EN).');
+        }
+
+        function updateBioToggleLabel() {
+            const label = document.getElementById('toggle-bio-label');
+            const arrow = document.getElementById('toggle-bio-arrow');
+            if (!label || !arrow) return;
+
+            if (currentLang === 'pt') {
+                label.textContent = isBioExpanded ? 'Recolher trajetória completa' : 'Ler trajetória completa';
+            } else {
+                label.textContent = isBioExpanded ? 'Collapse full background' : 'Read full background';
+            }
+            arrow.textContent = isBioExpanded ? '↑' : '↓';
+        }
+
+        function toggleFullBio() {
+            const wrapper = document.getElementById('full-bio-wrapper');
+            isBioExpanded = !isBioExpanded;
+            if (isBioExpanded) {
+                wrapper.classList.remove('hidden');
+            } else {
+                wrapper.classList.add('hidden');
+            }
+            updateBioToggleLabel();
+        }
+
+        function copyFullResumeText() {
+            const dict = i18nData[currentLang];
+            const fullText = [
+                'JONATHAS LEVI PASCOAL PALMEIRA — Full Stack Software Engineer & Edge AI Resident',
+                '',
+                dict['hero.lead'],
+                '',
+                dict['bio.p1'],
+                '',
+                dict['bio.p2'],
+                '',
+                dict['bio.p3'],
+                '',
+                dict['bio.p4']
+            ].join('\n');
+
+            copyText(fullText, currentLang === 'pt' ? 'Resumo profissional (PT-BR)' : 'Full summary (EN)');
+        }
+
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mobile-nav');
+            const btn = document.getElementById('mobile-menu-btn');
+            const isHidden = nav.classList.contains('hidden');
+            nav.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('editorial-toast');
+            const text = document.getElementById('toast-text');
+            text.textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2800);
+        }
+
+        function copyText(value, label) {
+            const textarea = document.createElement('textarea');
+            textarea.value = value;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const shortPreview = value.length > 48 ? `${label}` : `${label}: ${value}`;
+                showToast(currentLang === 'pt' ? `Copiado — ${shortPreview}` : `Copied — ${shortPreview}`);
+            } catch (err) {
+                showToast(currentLang === 'pt' ? `Não foi possível copiar.` : `Could not copy.`);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const subject = document.getElementById('contact-subject').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+
+            const greeting = currentLang === 'pt' ? 'Olá Jonathas,' : 'Hello Jonathas,';
+            const footerLabel = currentLang === 'pt' ? 'Enviado por:' : 'Sent by:';
+            const body = `${greeting}\n\n${message}\n\n---\n${footerLabel} ${name} (${email})`;
+            const mailtoUrl = `mailto:jonathaspasco77@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+            showToast(currentLang === 'pt' ? 'Abrindo seu cliente de e-mail...' : 'Opening your email client...');
+            window.location.href = mailtoUrl;
+        }
+
+        function openLegalModal(type) {
+            const modal = document.getElementById('legal-modal');
+            const title = document.getElementById('legal-modal-title');
+            const body = document.getElementById('legal-modal-body');
+
+            if (type === 'privacy') {
+                title.textContent = currentLang === 'pt' ? 'Política de Privacidade' : 'Privacy Policy';
+                body.textContent = currentLang === 'pt'
+                    ? 'Este portfólio profissional não utiliza cookies de rastreamento publicitário nem coleta dados pessoais automaticamente. Qualquer contato realizado via e-mail, WhatsApp ou links externos ocorre diretamente por iniciativa do visitante.'
+                    : 'This professional portfolio does not use advertising tracking cookies or automatically collect personal data. Any contact initiated via email, WhatsApp, or external links happens solely at the visitor\'s discretion.';
+            } else {
+                title.textContent = currentLang === 'pt' ? 'Declaração de Acessibilidade' : 'Accessibility Statement';
+                body.textContent = currentLang === 'pt'
+                    ? 'Projetado com contraste elevado entre o azul-marinho (#0A1120), o branco azulado (#F8FAFC) e o azul-gelo (#DBEAFE), hierarquia semântica HTML5, navegação por teclado e suporte a impressão limpa.'
+                    : 'Designed with high contrast between deep navy (#0A1120), ice white (#F8FAFC), and sky blue (#DBEAFE), semantic HTML5 structure, full keyboard navigation, and clean print styling.';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeLegalModal() {
+            document.getElementById('legal-modal').classList.add('hidden');
+        }
+
+        // ScrollSpy: Atualiza automaticamente o item ativo no menu durante a rolagem
+        const sections = document.querySelectorAll('.scroll-section');
+        const navLinks = document.querySelectorAll('[data-scroll-link]');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-25% 0px -55% 0px',
+            threshold: 0
+        };
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        if (link.getAttribute('data-scroll-link') === id) {
+                            link.classList.add('active');
+                        } else {
+                            link.classList.remove('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => sectionObserver.observe(section));
+    </script>
+</body>
+</html>
